@@ -1,9 +1,14 @@
 <script lang="ts">
 	import ProgressBar from '$lib/components/ProgressBar.svelte';
 	import Timer from '$lib/components/Timer.svelte';
+	import { typingSentences } from '$lib/constants';
 
-	let displayText: string = $state('The');
+	let paragraph = typingSentences;
+	let paragraphValue = Math.floor(Math.random() * paragraph.length);
+
+	let displayText: string = $state(paragraph[paragraphValue]);
 	let typedText: string = $state('');
+
 	let displayArr = $derived.by(() => displayText.split(''));
 	let typedArr = $derived.by(() => typedText.split(''));
 
@@ -30,14 +35,14 @@
 <div class="flex min-h-screen flex-col items-center justify-center gap-8 bg-gray-900">
 	<h1 class="mb-8 text-4xl font-semibold text-white drop-shadow-lg">Speed Typing Test</h1>
 
-	<div class="relative mb-8 flex flex-wrap justify-center gap-2 text-xl font-medium">
-		{#each displayArr as item, i}
-			<span
-				class={`${i < typedArr.length ? (typedArr[i] === item ? 'text-green-400' : 'text-red-400') : 'text-gray-400'}`}
-			>
-				{item}
-			</span>
-		{/each}
+	<div class="relative mb-8 flex flex-wrap justify-center gap-2 text-xl font-medium w-2/4">
+			{#each displayArr as item, i}
+				<span
+					class={ ` w-fit ${i < typedArr.length ? (typedArr[i] === item ? 'text-green-400' : 'text-red-400') : 'text-gray-400 '} `}
+				>
+					{item}
+				</span>
+			{/each}
 	</div>
 	<div class="flex w-full flex-col items-center justify-center gap-4">
 		<Timer {count} />
