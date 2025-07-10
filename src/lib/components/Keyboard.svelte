@@ -1,111 +1,140 @@
-<div class="keyboard-container p-6 bg-gray-800 rounded-lg shadow-xl mx-auto">
-  <!-- Row 1: Number Keys and Special Characters -->
-  <div class="keyboard-row flex justify-center ">
-    <button class="key text-gray-100">1</button>
-    <button class="key text-gray-100">2</button>
-    <button class="key text-gray-100">3</button>
-    <button class="key text-gray-100">4</button>
-    <button class="key text-gray-100">5</button>
-    <button class="key text-gray-100">6</button>
-    <button class="key text-gray-100">7</button>
-    <button class="key text-gray-100">8</button>
-    <button class="key text-gray-100">9</button>
-    <button class="key text-gray-100">0</button>
-    <button class="key text-gray-100">-</button>
-    <button class="key text-gray-100">+</button>
-  </div>
+<script>
+	let inputValue = $state('');
+	let pressedKey = $state('');
+	let uppercase = $state(false);
 
-  <!-- Row 2: Letters A-Z -->
-  <div class="keyboard-row flex justify-center ">
-    <button class="key text-gray-100">Q</button>
-    <button class="key text-gray-100">W</button>
-    <button class="key text-gray-100">E</button>
-    <button class="key text-gray-100">R</button>
-    <button class="key text-gray-100">T</button>
-    <button class="key text-gray-100">Y</button>
-    <button class="key text-gray-100">U</button>
-    <button class="key text-gray-100">I</button>
-    <button class="key text-gray-100">O</button>
-    <button class="key text-gray-100">P</button>
-  </div>
+	const rows = [
+		['`', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '=', 'Backspace'],
+		['Tab', 'q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p', '[', ']', '\\'],
+		['Caps', 'a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', ';', "'", 'Enter'],
+		['Shift', 'z', 'x', 'c', 'v', 'b', 'n', 'm', ',', '.', '/', 'Shift'],
+		['Space']
+	];
 
-  <!-- Row 3: Letters A-Z -->
-  <div class="keyboard-row flex justify-center ">
-    <button class="key text-gray-100">A</button>
-    <button class="key text-gray-100">S</button>
-    <button class="key text-gray-100">D</button>
-    <button class="key text-gray-100">F</button>
-    <button class="key text-gray-100">G</button>
-    <button class="key text-gray-100">H</button>
-    <button class="key text-gray-100">J</button>
-    <button class="key text-gray-100">K</button>
-    <button class="key text-gray-100">L</button>
-  </div>
+   const keySizes = {
+        'Backspace': 'wide',
+        'Tab': 'medium',
+        '\\': 'medium',
+        'Caps': 'medium',
+        'Enter': 'wide',
+        'Shift': 'extra-wide',
+        'Space': 'ultra-wide'
+    };
 
-  <!-- Row 4: Letters and Enter/Shift -->
-  <div class="keyboard-row flex justify-center">
-    <button class="key text-gray-100">Z</button>
-    <button class="key text-gray-100">X</button>
-    <button class="key text-gray-100">C</button>
-    <button class="key text-gray-100">V</button>
-    <button class="key text-gray-100">B</button>
-    <button class="key text-gray-100">N</button>
-    <button class="key text-gray-100">M</button>
-    <button class="key text-gray-100">,</button>
-    <button class="key text-gray-100">.</button>
-    <button class="key text-gray-100">/</button>
-  </div>
+    
+</script>
 
-  <!-- Row 5: Space Bar and Miscellaneous -->
-  <div class="keyboard-row flex justify-center">
-    <button class="key spacebar text-gray-100">Space</button>
-    <button class="key text-gray-100">Shift</button>
-    <button class="key text-gray-100">Enter</button>
-  </div>
+<div class="keyboard">
+	{#each rows as row, i}
+		<div class="row">
+			{#each row as key}
+				<button
+					class="key"
+					class:wide={keySizes[key] === 'wide'}
+					class:medium={keySizes[key] === 'medium'}
+					class:extra-wide={keySizes[key] === 'extra-wide'}
+					class:ultra-wide={keySizes[key] === 'ultra-wide'}
+					class:active={pressedKey === key ||
+						(key === 'Shift' && uppercase) ||
+						(key.length === 1 && pressedKey.toLowerCase() === key.toLowerCase())}
+					onclick={() => handleKeyPress(key)}
+					aria-label={key === 'Space' ? 'Space' : key}
+				>
+					{#if key === 'Space'}
+						SpaceBar
+					{:else if key === 'Shift'}
+						{uppercase ? '⇧' : 'Shift'}
+					{:else}
+						{uppercase && key.length === 1 ? key.toUpperCase() : key}
+					{/if}
+				</button>
+			{/each}
+		</div>
+	{/each}
 </div>
 
-
 <style>
-    /* Basic styling for the keys */
-.key {
-  padding: 10px 16px;
-  margin: 4px;
-  background-color: #2d3748; /* Darker background for keys */
-  border: 1px solid #4a5568; /* Subtle border to make keys appear separated */
-  border-radius: 6px;
-  font-size: 1.2rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s ease-in-out;
-}
+	.keyboard-container {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 2rem;
+		padding: 2rem;
+		max-width: 900px;
+		margin: 0 auto;
+	}
 
-.key:hover {
-  background-color: #4a5568;
-}
+	.input-box {
+		width: 100%;
+		padding: 1rem;
+		font-size: 1.2rem;
+		border: 2px solid #3498db;
+		border-radius: 8px;
+		outline: none;
+		transition: border-color 0.3s;
+	}
 
-/* Spacebar and other larger keys */
-.spacebar {
-  width: 240px; /* Spacebar is larger */
-  background-color: #4a5568;
-  text-align: center;
-  border-radius: 8px;
-}
+	.input-box:focus {
+		border-color: #e74c3c;
+		box-shadow: 0 0 5px rgba(231, 76, 60, 0.5);
+	}
 
-/* Keyboard Row */
-.keyboard-row {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 10px;
-}
+	.keyboard {
+		background: #2c3e50;
+		border-radius: 10px;
+		padding: 1rem;
+		box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+	}
 
-/* Keyboard Container */
-.keyboard-container {
-  background-color: #1a202c; /* Dark background for the keyboard */
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
-  max-width: 600px;
-  margin: 0 auto;
-}
+	.row {
+		display: flex;
+		justify-content: center;
+		gap: 0.5rem;
+		margin-bottom: 0.5rem;
+	}
 
+	.key {
+		height: 60px;
+		min-width: 60px;
+		background: #34495e;
+		color: #ecf0f1;
+		border: none;
+		border-radius: 5px;
+		font-size: 1rem;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		cursor: pointer;
+		transition: all 0.1s ease;
+		box-shadow: 0 4px 0 #2c3e50;
+		user-select: none;
+	}
+
+	.key:hover {
+		background: #3d566e;
+	}
+
+	.key.active {
+		transform: translateY(4px);
+		box-shadow: 0 0 0 #2c3e50;
+		background: #e74c3c;
+	}
+
+	.wide {
+		width: 90px;
+	}
+	.medium {
+		width: 75px;
+	}
+	.extra-wide {
+		width: 110px;
+	}
+	.ultra-wide {
+		width: 400px;
+	}
+
+	/* Special styling for Shift key when active */
+	.key.active[data-key='Shift'] {
+		background: #27ae60;
+	}
 </style>
