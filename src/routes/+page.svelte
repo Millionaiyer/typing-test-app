@@ -1,5 +1,6 @@
 <script lang="ts">
-	import Button from '$lib/components/Button.svelte';
+	import Keyboard from '$lib/components/Keyboard.svelte';
+	import Modal from '$lib/components/Modal.svelte';
 	import ProgressBar from '$lib/components/ProgressBar.svelte';
 	import Timer from '$lib/components/Timer.svelte';
 	import { typingSentences } from '$lib/constants';
@@ -22,8 +23,27 @@
 	let clearFunction = $state(0);
 	let hasStarted = $state(false);
 
+	// Reset test
+	function onReset() {
+		count = 0;
+		clearInterval(clearFunction);
+		typedText = '';
+		hasStarted = false;
+		paragraphValue = Math.floor(Math.random() * paragraph.length);
+		displayText = paragraph[paragraphValue];
+	}
+
+	const onStart = () => {
+		if (!hasStarted) {
+			hasStarted = true;
+			clearFunction = setInterval(() => {
+				count++;
+			}, interval);
+		}
+	};
+
 	let wordsPerMinute = $derived.by(() => {
-		if (typedArr.length === 0) return 0;
+		if (typedArr.length === 0 || count === 0) return 0;
 		const numChars = typedText.length;
 		const timeInMinutes = count / 60;
 		return Math.floor(numChars / 5 / timeInMinutes);
@@ -40,45 +60,32 @@
 		return Math.floor((correctCount / typedArr.length) * 100);
 	});
 
-
-	// Reset test
-	function onReset() {
-		count = 0;
-		clearInterval(clearFunction);
-		typedText = '';
-		hasStarted = false;
-		paragraphValue = Math.floor(Math.random() * paragraph.length);
-		displayText = paragraph[paragraphValue];
-	}
-
-
-	const onStart = () => {
-		if (!hasStarted) {
-			hasStarted = true;
-			clearFunction = setInterval(() => {
-				count++;
-			}, interval);
-		}
-	};
-
 	$effect(() => {
 		if (typedText.length === displayText.length) {
+			open = true
 			count = 0;
 			clearInterval(clearFunction);
 		}
 	});
 
-	
+	let open = $state(false);
 </script>
 
-<div class="flex min-h-screen flex-col items-center justify-center gap-8 bg-gray-900">
-	<h1 class="mb-8 text-4xl font-semibold text-white drop-shadow-lg">Speed Typing Test</h1>
+<div class="flex min-h-screen flex-col items-center justify-center gap-6 bg-gray-900 px-4 py-10">
+	<h1 class="text-3xl font-bold text-white drop-shadow-lg">Speed Typing Test</h1>
 
-	<div class="relative mb-8 w-2/4 text-center">
-		<div class="inline-block whitespace-pre-wrap">
+	<!-- Display Area -->
+	<div class="w-full max-w-4xl rounded-lg bg-gray-800 p-6 text-center shadow-lg">
+		<div class="inline-block text-left whitespace-pre-wrap">
 			{#each displayArr as item, i}
 				<span
-					class={`inline-block text-xl font-normal ${i < typedArr.length ? (typedArr[i] === item ? 'text-green-400' : 'text-red-400') : 'text-gray-400'}`}
+					class={`inline-block text-xl font-medium md:text-2xl ${
+						i < typedArr.length
+							? typedArr[i] === item
+								? 'text-green-400'
+								: 'text-red-400'
+							: 'text-gray-400'
+					}`}
 					class:space={item === ' '}
 				>
 					{item === ' ' ? ' ' : item}
@@ -86,36 +93,40 @@
 			{/each}
 		</div>
 	</div>
-	<div class="flex w-full flex-col items-center justify-center gap-4">
+
+	<!-- Input, Timer, Progress -->
+	<div class="flex w-full max-w-4xl flex-col items-center gap-4">
 		<Timer {count} />
 
 		<input
 			type="text"
-			class="w-full max-w-2xl rounded-lg border-2 border-gray-700 bg-gray-800 p-4 text-xl text-gray-100 placeholder-gray-400 shadow-lg transition-shadow duration-200 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+			class="w-full rounded-lg border-2 border-gray-700 bg-gray-800 p-4 text-xl text-white placeholder-gray-500 shadow-md focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
 			bind:value={typedText}
 			placeholder="Start typing here..."
 			onfocus={onStart}
-			disabled={count === 30 || displayText.length === typedText.length ? true : false}
+			disabled={count >= 30 || typedText.length === displayText.length}
 		/>
-	</div>
-	<ProgressBar {displayText} {typedText} {progress} />
 
-	<div class="flex gap-4">
-		<Button
-			loading={false}
-			onclick={onReset}
-			class="mt-4 rounded bg-blue-500 px-4 py-2 text-white hover:bg-blue-600"
-		>
-			Reset
-		</Button>
+		<ProgressBar {displayText} {typedText} {progress} />
+
+		<!-- Actions -->
+		<div class="mt-4 flex gap-4">
+			<button
+				class="rounded bg-blue-500 px-6 py-2 text-white shadow transition-all hover:bg-blue-600"
+				onclick={onReset}
+			>
+				Reset
+			</button>
+		</div>
 	</div>
-	<div class="grid grid-cols-2 items-center justify-center gap-2">
-		<p class="text-2xl">Words Per Minute :</p>
-		<p class="text-2xl">{wordsPerMinute} Words</p>
-		<p class="text-2xl">Accuracy in (%) :</p>
-		<p class="text-2xl">{accuracy} %</p>
-	</div>
-	<!-- <Keyboard/> -->
+
+	<!-- Optional Virtual Keyboard -->
+	<Keyboard />
+
+	<!-- Modal on completion -->
+	{#if typedText.length === displayText.length}
+		<Modal {wordsPerMinute} {accuracy} open={open}  />
+	{/if}
 </div>
 
 <style>

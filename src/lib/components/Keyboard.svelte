@@ -1,8 +1,4 @@
 <script>
-	let inputValue = $state('');
-	let pressedKey = $state('');
-	let uppercase = $state(false);
-
 	const rows = [
 		['`', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '=', 'Backspace'],
 		['Tab', 'q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p', '[', ']', '\\'],
@@ -10,131 +6,27 @@
 		['Shift', 'z', 'x', 'c', 'v', 'b', 'n', 'm', ',', '.', '/', 'Shift'],
 		['Space']
 	];
-
-   const keySizes = {
-        'Backspace': 'wide',
-        'Tab': 'medium',
-        '\\': 'medium',
-        'Caps': 'medium',
-        'Enter': 'wide',
-        'Shift': 'extra-wide',
-        'Space': 'ultra-wide'
-    };
-
-    
+	
 </script>
 
-<div class="keyboard">
-	{#each rows as row, i}
-		<div class="row">
+
+
+<div class="flex flex-col gap-2">
+	{#each rows as row}
+		<div class="flex justify-center gap-2">
 			{#each row as key}
 				<button
-					class="key"
-					class:wide={keySizes[key] === 'wide'}
-					class:medium={keySizes[key] === 'medium'}
-					class:extra-wide={keySizes[key] === 'extra-wide'}
-					class:ultra-wide={keySizes[key] === 'ultra-wide'}
-					class:active={pressedKey === key ||
-						(key === 'Shift' && uppercase) ||
-						(key.length === 1 && pressedKey.toLowerCase() === key.toLowerCase())}
-					onclick={() => handleKeyPress(key)}
-					aria-label={key === 'Space' ? 'Space' : key}
-				>
-					{#if key === 'Space'}
-						SpaceBar
-					{:else if key === 'Shift'}
-						{uppercase ? '⇧' : 'Shift'}
-					{:else}
-						{uppercase && key.length === 1 ? key.toUpperCase() : key}
-					{/if}
+					class="bg-gray-800 text-gray-100 px-2 py-2 rounded-md border border-gray-700 font-medium text-base shadow-md min-w-[2.5rem] text-center transition-transform duration-200 hover:bg-gray-700 hover:scale-105 active:bg-gray-600 active:scale-95 select-none"
+				
+					>
+					{key}
 				</button>
 			{/each}
 		</div>
 	{/each}
 </div>
 
+
 <style>
-	.keyboard-container {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 2rem;
-		padding: 2rem;
-		max-width: 900px;
-		margin: 0 auto;
-	}
-
-	.input-box {
-		width: 100%;
-		padding: 1rem;
-		font-size: 1.2rem;
-		border: 2px solid #3498db;
-		border-radius: 8px;
-		outline: none;
-		transition: border-color 0.3s;
-	}
-
-	.input-box:focus {
-		border-color: #e74c3c;
-		box-shadow: 0 0 5px rgba(231, 76, 60, 0.5);
-	}
-
-	.keyboard {
-		background: #2c3e50;
-		border-radius: 10px;
-		padding: 1rem;
-		box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
-	}
-
-	.row {
-		display: flex;
-		justify-content: center;
-		gap: 0.5rem;
-		margin-bottom: 0.5rem;
-	}
-
-	.key {
-		height: 60px;
-		min-width: 60px;
-		background: #34495e;
-		color: #ecf0f1;
-		border: none;
-		border-radius: 5px;
-		font-size: 1rem;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		cursor: pointer;
-		transition: all 0.1s ease;
-		box-shadow: 0 4px 0 #2c3e50;
-		user-select: none;
-	}
-
-	.key:hover {
-		background: #3d566e;
-	}
-
-	.key.active {
-		transform: translateY(4px);
-		box-shadow: 0 0 0 #2c3e50;
-		background: #e74c3c;
-	}
-
-	.wide {
-		width: 90px;
-	}
-	.medium {
-		width: 75px;
-	}
-	.extra-wide {
-		width: 110px;
-	}
-	.ultra-wide {
-		width: 400px;
-	}
-
-	/* Special styling for Shift key when active */
-	.key.active[data-key='Shift'] {
-		background: #27ae60;
-	}
+  
 </style>

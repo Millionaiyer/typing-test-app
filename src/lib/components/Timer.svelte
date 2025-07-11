@@ -2,5 +2,5 @@
 	let { count } = $props();
 </script>
 
-<span class="text-xl flex gap-2">Time Remaining:<p class="text-2xl">{count}</p>
-</span>
+<div class="text-md flex gap-2 ml-10 w-2/5 justify-end ">Time Remaining:<p class="text-md">{count}</p>
+</div>
