@@ -16,7 +16,7 @@
         progress.progress-bar {
 		width: 100%;
 		max-width: 32rem; /* matches max-w-2xl */
-		height: 1.25rem;
+		height: 0.75rem;
 		border-radius: 0.75rem;
 		background-color: #2d3748; /* Tailwind's gray-800 */
 		border: 2px solid #4a5568; /* Tailwind's gray-700 */

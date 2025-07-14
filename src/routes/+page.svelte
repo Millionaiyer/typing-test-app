@@ -1,4 +1,5 @@
 <script lang="ts">
+	import DisplayText from '$lib/components/DisplayText.svelte';
 	import Keyboard from '$lib/components/Keyboard.svelte';
 	import Modal from '$lib/components/Modal.svelte';
 	import ProgressBar from '$lib/components/ProgressBar.svelte';
@@ -62,8 +63,7 @@
 
 	$effect(() => {
 		if (typedText.length === displayText.length) {
-			open = true
-			count = 0;
+			open = true;
 			clearInterval(clearFunction);
 		}
 	});
@@ -75,27 +75,10 @@
 	<h1 class="text-3xl font-bold text-white drop-shadow-lg">Speed Typing Test</h1>
 
 	<!-- Display Area -->
-	<div class="w-full max-w-4xl rounded-lg bg-gray-800 p-6 text-center shadow-lg">
-		<div class="inline-block text-left whitespace-pre-wrap">
-			{#each displayArr as item, i}
-				<span
-					class={`inline-block text-xl font-medium md:text-2xl ${
-						i < typedArr.length
-							? typedArr[i] === item
-								? 'text-green-400'
-								: 'text-red-400'
-							: 'text-gray-400'
-					}`}
-					class:space={item === ' '}
-				>
-					{item === ' ' ? ' ' : item}
-				</span>
-			{/each}
-		</div>
-	</div>
+	<DisplayText {typedArr} {displayArr} />
 
 	<!-- Input, Timer, Progress -->
-	<div class="flex w-full max-w-4xl flex-col items-center gap-4">
+	<div class="flex w-full max-w-4xl flex-col items-center gap-2">
 		<Timer {count} />
 
 		<input
@@ -112,7 +95,7 @@
 		<!-- Actions -->
 		<div class="mt-4 flex gap-4">
 			<button
-				class="rounded bg-blue-500 px-6 py-2 text-white shadow transition-all hover:bg-blue-600"
+				class="rounded bg-blue-500 cursor-pointer px-6 py-2 text-white shadow transition-all hover:bg-blue-600"
 				onclick={onReset}
 			>
 				Reset
@@ -125,13 +108,6 @@
 
 	<!-- Modal on completion -->
 	{#if typedText.length === displayText.length}
-		<Modal {wordsPerMinute} {accuracy} open={open}  />
+		<Modal {wordsPerMinute} {accuracy} {open} {onReset} />
 	{/if}
 </div>
-
-<style>
-	span.space {
-		margin-right: 1rem;
-		position: relative;
-	}
-</style>
