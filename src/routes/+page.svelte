@@ -104,7 +104,7 @@
 	</div>
 
 	<!-- Optional Virtual Keyboard -->
-	<Keyboard />
+	<!-- <Keyboard /> -->
 
 	<!-- Modal on completion -->
 	{#if typedText.length === displayText.length}
