@@ -61,14 +61,26 @@
 		return Math.floor((correctCount / typedArr.length) * 100);
 	});
 
+
+	let wordsChange = $derived(wordsPerMinute)
+
 	$effect(() => {
 		if (typedText.length === displayText.length) {
 			open = true;
 			clearInterval(clearFunction);
 		}
+
+		let intervalId = setInterval(() => {
+			console.log('Words per minute:', wordsChange);
+		}, 2000);
+
+		return () => {
+			clearInterval(intervalId);
+		};
 	});
 
 	let open = $state(false);
+	
 </script>
 
 <div class="flex min-h-screen flex-col items-center justify-center gap-6 bg-gray-900 px-4 py-10">
@@ -95,7 +107,7 @@
 		<!-- Actions -->
 		<div class="mt-4 flex gap-4">
 			<button
-				class="rounded bg-blue-500 cursor-pointer px-6 py-2 text-white shadow transition-all hover:bg-blue-600"
+				class="cursor-pointer rounded bg-blue-500 px-6 py-2 text-white shadow transition-all hover:bg-blue-600"
 				onclick={onReset}
 			>
 				Reset
@@ -104,7 +116,7 @@
 	</div>
 
 	<!-- Optional Virtual Keyboard -->
-	<Keyboard />
+	<!-- <Keyboard /> -->
 
 	<!-- Modal on completion -->
 	{#if typedText.length === displayText.length}
