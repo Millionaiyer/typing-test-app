@@ -106,6 +106,7 @@
 			onkeydown={handleKeydown}
 			placeholder="Start typing here..."
 			onfocus={onStart}
+			onpaste={(e) => e.preventDefault()}
 		/>
 
 		<ProgressBar {displayText} {typedText} {progress} />
