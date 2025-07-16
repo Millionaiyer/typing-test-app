@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Refresh from '$lib/assets/icons/Refresh.svelte';
 	import DisplayText from '$lib/components/DisplayText.svelte';
 	import Keyboard from '$lib/components/Keyboard.svelte';
 	import Modal from '$lib/components/Modal.svelte';
@@ -61,26 +62,31 @@
 		return Math.floor((correctCount / typedArr.length) * 100);
 	});
 
-
-	let wordsChange = $derived(wordsPerMinute)
-
 	$effect(() => {
 		if (typedText.length === displayText.length) {
 			open = true;
 			clearInterval(clearFunction);
 		}
 
-		let intervalId = setInterval(() => {
-			console.log('Words per minute:', wordsChange);
-		}, 2000);
+		// let intervalId = setInterval(() => {
+		// 	console.log('Words per minute:', wordsChange);
+		// }, 2000);
 
-		return () => {
-			clearInterval(intervalId);
-		};
+		// return () => {
+		// 	clearInterval(intervalId);
+		// };
 	});
 
 	let open = $state(false);
-	
+
+	// Keyboard
+	let pressedKey = $state('');
+	let uppercase = $state(false);
+
+	function handleKeydown(e) {
+		pressedKey = e.key;
+		if (pressedKey === '') console.log(pressedKey, 'key');
+	}
 </script>
 
 <div class="flex min-h-screen flex-col items-center justify-center gap-6 bg-gray-900 px-4 py-10">
@@ -97,9 +103,9 @@
 			type="text"
 			class="w-full rounded-lg border-2 border-gray-700 bg-gray-800 p-4 text-xl text-white placeholder-gray-500 shadow-md focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
 			bind:value={typedText}
+			onkeydown={handleKeydown}
 			placeholder="Start typing here..."
 			onfocus={onStart}
-			disabled={count >= 30 || typedText.length === displayText.length}
 		/>
 
 		<ProgressBar {displayText} {typedText} {progress} />
@@ -107,19 +113,19 @@
 		<!-- Actions -->
 		<div class="mt-4 flex gap-4">
 			<button
-				class="cursor-pointer rounded bg-blue-500 px-6 py-2 text-white shadow transition-all hover:bg-blue-600"
+				class="cursor-pointer rounded px-3 py-1 text-gray-500 active:scale-90  shadow transition-all hover:text-white"
 				onclick={onReset}
 			>
-				Reset
+				<Refresh />
 			</button>
 		</div>
 	</div>
 
 	<!-- Optional Virtual Keyboard -->
-	<!-- <Keyboard /> -->
+	<Keyboard {pressedKey} {uppercase} />
 
 	<!-- Modal on completion -->
-	{#if typedText.length === displayText.length}
+	{#if typedText.length === displayText.length || typedText.length > displayText.length}
 		<Modal {wordsPerMinute} {accuracy} {open} {onReset} />
 	{/if}
 </div>
