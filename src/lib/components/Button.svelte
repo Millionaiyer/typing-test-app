@@ -26,7 +26,7 @@
  }: PropsType = $props();
 
  let cn = [
-  'py-3 px-3 rounded-md flex justify-center items-center gap-2 text-base font-medium active:scale-[0.97] active:transition-all',
+  'py-3 px-3 rounded-md flex justify-center items-center gap-2 text-base font-medium active:scale-[0.97] active:transition-all ',
   //primary button
   {
    'bg-blue-500': primary && !outline && !disable,

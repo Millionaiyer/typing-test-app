@@ -1,10 +1,13 @@
 <script lang="ts">
+	import ChevronDown from '$lib/assets/icons/Chevron-Down.svelte';
+	import Refresh from '$lib/assets/icons/Refresh.svelte';
 	import DisplayText from '$lib/components/DisplayText.svelte';
+	import InputText from '$lib/components/InputText.svelte';
 	import Keyboard from '$lib/components/Keyboard.svelte';
 	import Modal from '$lib/components/Modal.svelte';
 	import ProgressBar from '$lib/components/ProgressBar.svelte';
 	import Timer from '$lib/components/Timer.svelte';
-	import { typingSentences } from '$lib/constants';
+	import { rows, typingSentences } from '$lib/constants';
 
 	let paragraph = typingSentences;
 	let paragraphValue = Math.floor(Math.random() * paragraph.length);
@@ -62,52 +65,85 @@
 	});
 
 	$effect(() => {
-		if (typedText.length === displayText.length) {
+		if (typedText?.length === displayText.length || count === 30) {
 			open = true;
 			clearInterval(clearFunction);
 		}
 	});
 
 	let open = $state(false);
+
+	// Keyboard
+	let pressedKey = $state('');
+	let uppercase = $state(false);
+	const validKeys = rows.flat();
+	let keyboardVisible = $state(false);
+
+	function handleKeydown(e: KeyboardEvent) {
+		let key = e.key;
+
+		// Space
+		if (key === ' ') key = 'Space';
+
+		// Uppercase when Shift
+		if (key === 'Shift') {
+			uppercase = true;
+		}
+
+		// compare and check
+		if (validKeys.includes(key)) {
+			pressedKey = key;
+		} else {
+			pressedKey = '';
+		}
+	}
+
+	function handleKeyup(e: KeyboardEvent) {
+		pressedKey = '';
+		if (e.key === 'Shift') {
+			uppercase = false;
+		}
+	}
+	function onShowKeyboard() {
+		keyboardVisible = !keyboardVisible;
+	}
+
 </script>
 
-<div class="flex min-h-screen flex-col items-center justify-center gap-6 bg-gray-900 px-4 py-10">
-	<h1 class="text-3xl font-bold text-white drop-shadow-lg">Speed Typing Test</h1>
+<div class="flex min-h-screen flex-col items-center py-4 justify-center gap-6 bg-gray-900">
+	<h1 class="text-2xl font-bold text-white drop-shadow-lg">Speed Typing Test</h1>
 
 	<!-- Display Area -->
 	<DisplayText {typedArr} {displayArr} />
 
 	<!-- Input, Timer, Progress -->
-	<div class="flex w-full max-w-4xl flex-col items-center gap-2">
+	<div class="flex w-full max-w-xl flex-col items-center gap-2">
 		<Timer {count} />
-
-		<input
-			type="text"
-			class="w-full rounded-lg border-2 border-gray-700 bg-gray-800 p-4 text-xl text-white placeholder-gray-500 shadow-md focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
-			bind:value={typedText}
-			placeholder="Start typing here..."
-			onfocus={onStart}
-			disabled={count >= 30 || typedText.length === displayText.length}
-		/>
+		
+		<InputText bind:typedText={typedText} {handleKeydown} {handleKeyup} {onStart} />
 
 		<ProgressBar {displayText} {typedText} {progress} />
 
-		<!-- Actions -->
 		<div class="mt-4 flex gap-4">
 			<button
-				class="rounded bg-blue-500 cursor-pointer px-6 py-2 text-white shadow transition-all hover:bg-blue-600"
+				class="cursor-pointer rounded px-3 py-1 text-gray-500 shadow transition-all hover:text-white active:scale-90"
 				onclick={onReset}
 			>
-				Reset
+				<Refresh />
 			</button>
 		</div>
 	</div>
 
 	<!-- Optional Virtual Keyboard -->
-	<!-- <Keyboard /> -->
+	<button
+		onclick={onShowKeyboard}
+		class="flex cursor-pointer items-center gap-2 rounded px-3 py-1 text-gray-500 shadow transition-all hover:text-white active:scale-90"
+		>Keyboard <ChevronDown {keyboardVisible} />
+	</button>
+	<Keyboard {keyboardVisible} {pressedKey} {uppercase} />
 
 	<!-- Modal on completion -->
-	{#if typedText.length === displayText.length}
+	{#if typedText.length === displayText.length || typedText.length > displayText.length || count === 30}
 		<Modal {wordsPerMinute} {accuracy} {open} {onReset} />
 	{/if}
 </div>

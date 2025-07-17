@@ -1,5 +1,4 @@
 <script>
-    import { onMount } from 'svelte';
     
     let inputValue = $state('');
     let pressedKey = $state('');
