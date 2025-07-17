@@ -10,3 +10,13 @@ export const typingSentences = [
   "Once you master touch typing, you will find yourself writing emails, reports, and code with far less effort and more speed.",
   "The best way to improve your typing is to challenge yourself with different sentence lengths and punctuation."
 ];
+
+
+
+export const rows = [
+		['`', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '=', 'Backspace'],
+		['Tab', 'q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p', '[', ']', '\\'],
+		['Caps', 'a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', ';', "'", 'Enter'],
+		['Shift', 'z', 'x', 'c', 'v', 'b', 'n', 'm', ',', '.', '/', 'Shift'],
+		['Space']
+	];
