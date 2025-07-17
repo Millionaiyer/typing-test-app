@@ -1,12 +1,12 @@
 <script lang="ts">
 	type InputProps = {
 		typedText: string;
-		handleKeydown: (e:KeyboardEvent) => void;
-		handleKeyup: (e:KeyboardEvent) => void;
+		handleKeydown: (e: KeyboardEvent) => void;
+		handleKeyup: (e: KeyboardEvent) => void;
 		onStart: () => void;
 	};
 
-	let { typedText, handleKeydown, handleKeyup, onStart }: InputProps = $props();
+	let { typedText=$bindable(), handleKeydown, handleKeyup, onStart }: InputProps = $props();
 </script>
 
 <input
@@ -18,5 +18,3 @@
 	onkeyup={handleKeyup}
 	onfocus={onStart}
 />
-
-

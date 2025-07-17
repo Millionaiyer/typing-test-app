@@ -108,7 +108,6 @@
 		keyboardVisible = !keyboardVisible;
 	}
 
-	let inputText = $derived(typedText)
 </script>
 
 <div class="flex min-h-screen flex-col items-center py-4 justify-center gap-6 bg-gray-900">
@@ -120,17 +119,8 @@
 	<!-- Input, Timer, Progress -->
 	<div class="flex w-full max-w-xl flex-col items-center gap-2">
 		<Timer {count} />
-
-		<!-- <input
-			type="text"
-			class="w-full rounded-lg border-2  border-gray-700 bg-gray-800 p-4 text-xl text-white placeholder-gray-500 shadow-md focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
-			placeholder="Start typing here..."
-			bind:value={typedText}
-			onkeydown={handleKeydown}
-			onkeyup={handleKeyup}
-			onfocus={onStart}
-		/> -->
-		<InputText {typedText} {handleKeydown} {handleKeyup} {onStart} />
+		
+		<InputText bind:typedText={typedText} {handleKeydown} {handleKeyup} {onStart} />
 
 		<ProgressBar {displayText} {typedText} {progress} />
 
