@@ -5,8 +5,8 @@ export const typingSentences = [
   "Most people underestimate how powerful consistent typing practice can be. A few minutes each day adds up quickly.",
   "You do not need to rush. Focus on accuracy, and the speed will naturally follow as you become more confident.",
   "Mechanical keyboards provide satisfying feedback that can make typing more enjoyable and reduce finger fatigue.",
-  "In programming, clean code is like good writing—it should be readable, clear, and well-structured for future developers.",
-  "A lazy developer is a good developer—because they automate repetitive tasks instead of doing them manually every time.",
+  "In programming, clean code is like good writing it should be readable, clear, and well-structured for future developers.",
+  "A lazy developer is a good developer because they automate repetitive tasks instead of doing them manually every time.",
   "Once you master touch typing, you will find yourself writing emails, reports, and code with far less effort and more speed.",
   "The best way to improve your typing is to challenge yourself with different sentence lengths and punctuation."
 ];

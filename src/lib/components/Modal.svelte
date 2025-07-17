@@ -15,6 +15,7 @@
 	<Dialog.Portal>
 		<Dialog.Overlay class="data-[state=open]:animate-in fixed inset-0 z-50 bg-gray-900/90" />
 		<Dialog.Content
+			interactOutsideBehavior="ignore"
 			class="rounded-card-lg shadow-popover fixed top-[50%]  left-[50%] z-50 w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] rounded border bg-gray-900 p-5 outline-hidden sm:max-w-[490px] md:w-full"
 		>
 			<Dialog.Title
@@ -23,7 +24,7 @@
 				Result
 				<div class="flex w-full items-center justify-end">
 					<Dialog.Close
-						class="cursor-pointer rounded px-3 py-1 text-gray-500 shadow transition-all hover:rotate-90  hover:transform hover:text-white active:scale-90"
+						class="cursor-pointer outline-0 rounded px-3 py-1 text-gray-500 transition-all hover:rotate-90  hover:transform hover:text-white active:scale-90"
 						onclick={onReset}
 					>
 						<Close />

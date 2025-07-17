@@ -8,6 +8,7 @@
 	import ProgressBar from '$lib/components/ProgressBar.svelte';
 	import Timer from '$lib/components/Timer.svelte';
 	import { rows, typingSentences } from '$lib/constants';
+	import { Progress } from 'bits-ui';
 
 	let paragraph = typingSentences;
 	let paragraphValue = Math.floor(Math.random() * paragraph.length);
@@ -22,14 +23,14 @@
 	let progress = $derived.by(() => Math.floor((typedText.length / displayText.length) * 100));
 
 	// Timer
-	let count = $state(0);
+	let count = $state(30);
 	let interval = 1000;
 	let clearFunction = $state(0);
 	let hasStarted = $state(false);
 
 	// Reset test
 	function onReset() {
-		count = 0;
+		count = 30;
 		clearInterval(clearFunction);
 		typedText = '';
 		hasStarted = false;
@@ -41,7 +42,7 @@
 		if (!hasStarted) {
 			hasStarted = true;
 			clearFunction = setInterval(() => {
-				count++;
+				count--;
 			}, interval);
 		}
 	};
@@ -65,7 +66,7 @@
 	});
 
 	$effect(() => {
-		if (typedText?.length === displayText.length || count === 30) {
+		if (typedText?.length === displayText.length || count === 0) {
 			open = true;
 			clearInterval(clearFunction);
 		}
@@ -107,26 +108,25 @@
 	function onShowKeyboard() {
 		keyboardVisible = !keyboardVisible;
 	}
-
 </script>
 
-<div class="flex min-h-screen flex-col items-center py-4 justify-center gap-6 bg-gray-900">
+<div class="flex min-h-screen flex-col items-center justify-center gap-4 bg-gray-900 py-4">
 	<h1 class="text-2xl font-bold text-white drop-shadow-lg">Speed Typing Test</h1>
 
 	<!-- Display Area -->
 	<DisplayText {typedArr} {displayArr} />
 
-	<!-- Input, Timer, Progress -->
 	<div class="flex w-full max-w-xl flex-col items-center gap-2">
 		<Timer {count} />
-		
-		<InputText bind:typedText={typedText} {handleKeydown} {handleKeyup} {onStart} />
+
+		<InputText bind:typedText {handleKeydown} {handleKeyup} {onStart} />
 
 		<ProgressBar {displayText} {typedText} {progress} />
 
+
 		<div class="mt-4 flex gap-4">
 			<button
-				class="cursor-pointer rounded px-3 py-1 text-gray-500 shadow transition-all hover:text-white active:scale-90"
+				class="cursor-pointer rounded p-0! text-gray-500 shadow transition-all hover:text-white active:scale-90"
 				onclick={onReset}
 			>
 				<Refresh />
@@ -134,16 +134,15 @@
 		</div>
 	</div>
 
-	<!-- Optional Virtual Keyboard -->
 	<button
 		onclick={onShowKeyboard}
-		class="flex cursor-pointer items-center gap-2 rounded px-3 py-1 text-gray-500 shadow transition-all hover:text-white active:scale-90"
+		class="flex cursor-pointer items-center gap-2 rounded p-0! text-gray-500 shadow transition-all hover:text-white active:scale-90"
 		>Keyboard <ChevronDown {keyboardVisible} />
 	</button>
 	<Keyboard {keyboardVisible} {pressedKey} {uppercase} />
 
 	<!-- Modal on completion -->
-	{#if typedText.length === displayText.length || typedText.length > displayText.length || count === 30}
+	{#if typedText.length === displayText.length || count === 0}
 		<Modal {wordsPerMinute} {accuracy} {open} {onReset} />
 	{/if}
 </div>
