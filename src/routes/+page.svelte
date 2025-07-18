@@ -1,6 +1,7 @@
 <script lang="ts">
 	import ChevronDown from '$lib/assets/icons/Chevron-Down.svelte';
 	import Refresh from '$lib/assets/icons/Refresh.svelte';
+	import Checkbox from '$lib/components/Checkbox.svelte';
 	import DisplayText from '$lib/components/DisplayText.svelte';
 	import Dropdown from '$lib/components/Dropdown.svelte';
 	import InputText from '$lib/components/InputText.svelte';
@@ -25,11 +26,10 @@
 	let options = $state([
 		{ value: 30, label: '30 Seconds' },
 		{ value: 60, label: '60 Seconds' },
-		{ value: 90, label: '90 Seconds' },
-		
+		{ value: 90, label: '90 Seconds' }
 	]);
 
-	let selectedTime:number = $state(0)
+	let selectedTime: number = $state(0);
 
 	// Timer
 	let count = $derived(selectedTime);
@@ -39,7 +39,7 @@
 
 	// Reset test
 	function onReset() {
-		count = selectedTime
+		count = selectedTime;
 		clearInterval(clearFunction);
 		typedText = '';
 		hasStarted = false;
@@ -118,16 +118,14 @@
 	function onShowKeyboard() {
 		keyboardVisible = !keyboardVisible;
 	}
-
-	
 </script>
 
 <div class="flex min-h-screen flex-col items-center justify-center gap-4 bg-gray-900 py-4">
 	<h1 class="text-2xl font-bold text-white drop-shadow-lg">Speed Typing Test</h1>
 
-	<Dropdown bind:selectedTime {options} placeholder='select a time' />
+	<!-- Checkbox -->
 
-	<p>selected Time = {selectedTime}</p>
+	<Dropdown bind:selectedTime {options} placeholder="select a time" />
 
 	<!-- Display Area -->
 	<DisplayText {typedArr} {displayArr} />
