@@ -2,13 +2,13 @@
 	import ChevronDown from '$lib/assets/icons/Chevron-Down.svelte';
 	import Refresh from '$lib/assets/icons/Refresh.svelte';
 	import DisplayText from '$lib/components/DisplayText.svelte';
+	import Dropdown from '$lib/components/Dropdown.svelte';
 	import InputText from '$lib/components/InputText.svelte';
 	import Keyboard from '$lib/components/Keyboard.svelte';
 	import Modal from '$lib/components/Modal.svelte';
 	import ProgressBar from '$lib/components/ProgressBar.svelte';
 	import Timer from '$lib/components/Timer.svelte';
 	import { rows, typingSentences } from '$lib/constants';
-	import { Progress } from 'bits-ui';
 
 	let paragraph = typingSentences;
 	let paragraphValue = Math.floor(Math.random() * paragraph.length);
@@ -22,15 +22,24 @@
 	// Progress Bar
 	let progress = $derived.by(() => Math.floor((typedText.length / displayText.length) * 100));
 
+	let options = $state([
+		{ value: 30, label: '30 Seconds' },
+		{ value: 60, label: '60 Seconds' },
+		{ value: 90, label: '90 Seconds' },
+		
+	]);
+
+	let selectedTime:number = $state(0)
+
 	// Timer
-	let count = $state(30);
+	let count = $derived(selectedTime);
 	let interval = 1000;
 	let clearFunction = $state(0);
 	let hasStarted = $state(false);
 
 	// Reset test
 	function onReset() {
-		count = 30;
+		count = selectedTime
 		clearInterval(clearFunction);
 		typedText = '';
 		hasStarted = false;
@@ -49,8 +58,9 @@
 
 	let wordsPerMinute = $derived.by(() => {
 		if (typedArr.length === 0 || count === 0) return 0;
+		const elapsedTime = selectedTime - count;
 		const numChars = typedText.length;
-		const timeInMinutes = count / 60;
+		const timeInMinutes = elapsedTime / 60;
 		return Math.floor(numChars / 5 / timeInMinutes);
 	});
 
@@ -66,7 +76,7 @@
 	});
 
 	$effect(() => {
-		if (typedText?.length === displayText.length || count === 0) {
+		if (typedText?.length === displayText.length || count === selectedTime) {
 			open = true;
 			clearInterval(clearFunction);
 		}
@@ -108,10 +118,16 @@
 	function onShowKeyboard() {
 		keyboardVisible = !keyboardVisible;
 	}
+
+	
 </script>
 
 <div class="flex min-h-screen flex-col items-center justify-center gap-4 bg-gray-900 py-4">
 	<h1 class="text-2xl font-bold text-white drop-shadow-lg">Speed Typing Test</h1>
+
+	<Dropdown bind:selectedTime {options} placeholder='select a time' />
+
+	<p>selected Time = {selectedTime}</p>
 
 	<!-- Display Area -->
 	<DisplayText {typedArr} {displayArr} />
@@ -122,7 +138,6 @@
 		<InputText bind:typedText {handleKeydown} {handleKeyup} {onStart} />
 
 		<ProgressBar {displayText} {typedText} {progress} />
-
 
 		<div class="mt-4 flex gap-4">
 			<button
@@ -142,7 +157,7 @@
 	<Keyboard {keyboardVisible} {pressedKey} {uppercase} />
 
 	<!-- Modal on completion -->
-	{#if typedText.length === displayText.length || count === 0}
+	{#if typedText.length === displayText.length || count === selectedTime}
 		<Modal {wordsPerMinute} {accuracy} {open} {onReset} />
 	{/if}
 </div>
